@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trọng Âm & Phát Âm – 100 Câu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-950: #07091a;
+  --navy-900: #0b1028;
+  --navy-800: #0f173a;
+  --navy-700: #152050;
+  --navy-600: #1c2d6a;
+  --navy-500: #243880;
+  --navy-400: #2f4fa6;
+  --navy-300: #4268cc;
+  --cream: #f5efdc;
+  --cream-dim: rgba(245,239,220,0.82);
+  --cream-muted: rgba(245,239,220,0.50);
+  --cream-faint: rgba(245,239,220,0.08);
+  --gold: #e8b84b;
+  --gold-bright: #f5d070;
+  --teal: #38d9c0;
+  --green: #3dd68c;
+  --red: #f06b6b;
+  --green-bg: rgba(61,214,140,.13);
+  --red-bg: rgba(240,107,107,.11);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--navy-950);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -5%, rgba(36,56,128,.4) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 25% at 92% 92%, rgba(56,217,192,.07) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+.wrapper{
+  position:relative;z-index:1;
+  max-width:840px;margin:0 auto;
+  padding:28px 20px 80px;
+}
+
+/* ── HEADER ── */
+header{text-align:center;padding:26px 0 20px;}
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5.5vw,48px);
+  font-weight:900;
+  color:var(--cream);
+  line-height:1.1;letter-spacing:-.5px;
+  margin-bottom:6px;
+}
+header h1 em{color:var(--gold);font-style:normal;}
+header .sub{font-size:14px;color:var(--cream-muted);letter-spacing:.4px;}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  height:5px;background:var(--navy-700);
+  border-radius:99px;margin:22px 0 14px;overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  border-radius:99px;transition:width .45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── META ROW ── */
+.meta-row{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:8px;
+  font-size:14px;color:var(--cream-muted);
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.badge{
+  padding:5px 16px;border-radius:99px;
+  font-size:12px;font-weight:600;letter-spacing:.6px;
+  background:var(--navy-700);
+  border:1px solid rgba(245,239,220,.08);
+}
+.badge-section{color:var(--gold);border-color:rgba(232,184,75,.25);}
+.badge-score{color:var(--cream-dim);}
+
+/* ── CARD ── */
+.card{
+  background:linear-gradient(150deg,var(--navy-700) 0%,var(--navy-800) 100%);
+  border:1px solid rgba(245,239,220,.08);
+  border-radius:22px;
+  padding:32px 30px 28px;
+  box-shadow:0 14px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(245,239,220,.05);
+}
+.card.pop{animation:pop .3s cubic-bezier(.22,.68,0,1.18) both;}
+@keyframes pop{
+  from{opacity:0;transform:translateY(14px) scale(.975);}
+  to  {opacity:1;transform:translateY(0)    scale(1);}
+}
+.q-label{
+  font-size:12px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:10px;
+}
+.q-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;
+  padding:4px 14px;border-radius:99px;
+  margin-bottom:16px;
+}
+.q-pill.stress{background:rgba(232,184,75,.12);color:var(--gold); border:1px solid rgba(232,184,75,.3);}
+.q-pill.sound {background:rgba(56,217,192,.10);color:var(--teal); border:1px solid rgba(56,217,192,.28);}
+.q-instr{
+  font-size:16px;color:var(--cream-muted);
+  margin-bottom:24px;line-height:1.5;
+}
+
+/* ── OPTIONS GRID ── */
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+@media(max-width:500px){.options{grid-template-columns:1fr;}}
+
+.opt{
+  display:flex;align-items:center;gap:14px;
+  background:var(--cream-faint);
+  border:1.5px solid rgba(245,239,220,.1);
+  border-radius:14px;
+  padding:16px 20px;
+  cursor:pointer;
+  transition:background .17s,border-color .17s,transform .15s;
+  font-size:18px;font-weight:500;
+  color:var(--cream);
+  text-align:left;user-select:none;
+  line-height:1.35;min-height:66px;
+}
+.opt:hover:not(.disabled){
+  background:rgba(245,239,220,.15);
+  border-color:rgba(245,239,220,.26);
+  transform:translateY(-2px);
+}
+.opt .ltr{
+  min-width:36px;height:36px;flex-shrink:0;
+  border-radius:50%;
+  background:rgba(245,239,220,.09);
+  border:1.5px solid rgba(245,239,220,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;
+  color:var(--cream-muted);
+  transition:all .17s;
+}
+.opt .ot{flex:1;}
+.opt.disabled{cursor:default;pointer-events:none;}
+
+.opt.correct{background:var(--green-bg);border-color:var(--green);}
+.opt.correct .ltr{background:var(--green);color:#fff;border-color:var(--green);}
+
+.opt.wrong{background:var(--red-bg);border-color:var(--red);opacity:.8;}
+.opt.wrong .ltr{background:var(--red);color:#fff;border-color:var(--red);}
+
+.opt.show-ans{background:rgba(61,214,140,.07);border-color:rgba(61,214,140,.42);}
+.opt.show-ans .ltr{background:rgba(61,214,140,.22);color:var(--green);border-color:var(--green);}
+
+/* ── EXPLANATION ── */
+.exp{
+  display:none;
+  margin-top:22px;
+  background:rgba(245,239,220,.04);
+  border-left:3px solid var(--teal);
+  border-radius:0 12px 12px 0;
+  padding:15px 20px;
+  font-size:14.5px;line-height:1.7;
+  color:var(--cream-muted);
+}
+.exp.show{display:block;animation:fadeUp .25s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.exp strong{color:var(--cream);}
+.exp .ico{font-size:16px;margin-right:7px;}
+
+/* ── DOTS ── */
+.dots-nav{
+  display:flex;flex-wrap:wrap;gap:5px;
+  justify-content:center;margin-top:20px;
+}
+.dot{
+  width:11px;height:11px;border-radius:50%;
+  background:var(--navy-600);
+  border:1px solid rgba(245,239,220,.1);
+  cursor:pointer;transition:all .17s;flex-shrink:0;
+}
+.dot:hover{transform:scale(1.35);background:var(--navy-400);}
+.dot.cur {background:var(--gold);border-color:var(--gold-bright);transform:scale(1.4);}
+.dot.ok  {background:var(--green);border-color:var(--green);}
+.dot.fail{background:var(--red);border-color:var(--red);}
+
+/* ── NAV ── */
+.nav-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:24px;gap:12px;
+}
+.btn{
+  padding:14px 30px;border-radius:13px;
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;font-weight:600;
+  border:none;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.btn-prev{
+  background:var(--navy-700);color:var(--cream-muted);
+  border:1px solid rgba(245,239,220,.1);
+}
+.btn-prev:hover{background:var(--navy-600);color:var(--cream);}
+.btn-prev:disabled{opacity:.3;cursor:default;}
+.btn-next{
+  background:linear-gradient(135deg,var(--navy-500),var(--navy-300));
+  color:#fff;min-width:150px;
+  box-shadow:0 4px 18px rgba(42,80,166,.45);
+}
+.btn-next:hover{filter:brightness(1.15);transform:translateY(-2px);}
+.btn-finish{
+  background:linear-gradient(135deg,var(--gold),#c98a1a);
+  color:var(--navy-900);font-weight:700;
+  box-shadow:0 4px 20px rgba(232,184,75,.4);
+}
+.btn-finish:hover{filter:brightness(1.1);transform:translateY(-2px);}
+
+/* ── SOUND BTN ── */
+.snd-btn{
+  position:fixed;top:16px;right:16px;z-index:200;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--navy-700);
+  border:1px solid rgba(245,239,220,.12);
+  font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream-muted);transition:all .2s;
+}
+.snd-btn:hover{background:var(--navy-500);color:var(--cream);}
+
+/* ── SCORE ── */
+.score-screen{display:none;text-align:center;padding:50px 16px;}
+.score-screen.show{display:block;animation:pop .4s cubic-bezier(.22,.68,0,1.2) both;}
+.ring{
+  width:156px;height:156px;border-radius:50%;
+  background:linear-gradient(140deg,var(--navy-700),var(--navy-600));
+  border:3px solid var(--gold);
+  margin:0 auto 28px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  box-shadow:0 0 55px rgba(232,184,75,.22);
+}
+.ring-big{
+  font-family:'Playfair Display',serif;
+  font-size:52px;font-weight:900;
+  color:var(--gold);line-height:1;
+}
+.ring-sub{font-size:14px;color:var(--cream-muted);margin-top:3px;}
+.score-screen h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;margin-bottom:8px;
+}
+.score-screen p{color:var(--cream-muted);font-size:16px;margin-bottom:32px;}
+.bdown{
+  display:flex;justify-content:center;
+  gap:16px;flex-wrap:wrap;margin-bottom:36px;
+}
+.bp{
+  background:var(--navy-700);
+  border:1px solid rgba(245,239,220,.07);
+  border-radius:16px;padding:18px 28px;min-width:105px;
+}
+.bp .v{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;}
+.bp .l{font-size:13px;color:var(--cream-muted);margin-top:3px;}
+.bp.g .v{color:var(--green);}
+.bp.r .v{color:var(--red);}
+.btn-restart{
+  background:linear-gradient(135deg,var(--navy-500),var(--navy-300));
+  color:#fff;padding:15px 44px;
+  font-size:16px;font-weight:600;
+  border-radius:14px;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 4px 22px rgba(42,80,166,.45);
+  transition:all .2s;
+}
+.btn-restart:hover{filter:brightness(1.2);transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<button class="snd-btn" id="sndBtn">🔊</button>
+
+<div class="wrapper">
+  <header>
+    <h1>Trọng Âm &amp; <em>Phát Âm</em></h1>
+    <p class="sub">100 câu trắc nghiệm · Tự chấm điểm</p>
+  </header>
+
+  <div id="quizArea">
+    <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="meta-row">
+      <span id="qCtr" style="font-weight:600;font-size:15px;color:var(--cream-dim)">Câu 1 / 100</span>
+      <span class="badge badge-section" id="secBadge">TRỌNG ÂM</span>
+      <span class="badge badge-score"   id="scoreTrk">✓ 0 &nbsp; ✗ 0</span>
+    </div>
+    <div class="card pop" id="card">
+      <div class="q-label"  id="qLabel">Question 1</div>
+      <div class="q-pill stress" id="qPill">● Trọng Âm</div>
+      <p class="q-instr" id="qInstr"></p>
+      <div class="options" id="optsEl"></div>
+      <div class="exp"    id="expEl"></div>
+    </div>
+    <div class="dots-nav" id="dotsNav"></div>
+    <div class="nav-row">
+      <button class="btn btn-prev" id="btnPrev" onclick="go(-1)">← Quay lại</button>
+      <button class="btn btn-next" id="btnNext" onclick="go(1)">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <div class="score-screen" id="scoreScreen">
+    <div class="ring">
+      <div class="ring-big" id="sFinal">0</div>
+      <div class="ring-sub">/ 100</div>
+    </div>
+    <h2 id="sTitle"></h2>
+    <p  id="sMsg"></p>
+    <div class="bdown">
+      <div class="bp g"><div class="v" id="sOk">0</div><div class="l">Đúng</div></div>
+      <div class="bp r"><div class="v" id="sNg">0</div><div class="l">Sai</div></div>
+      <div class="bp">  <div class="v" id="sSk">0</div><div class="l">Bỏ qua</div></div>
+    </div>
+    <button class="btn-restart" onclick="restart()">🔄 Làm lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA — 100 câu, đáp án theo KEY, IPA chuẩn
+// ═══════════════════════════════════════════
+const Q=[
+// TRỌNG ÂM 1-50
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["writer","carefully","industry","comply"],a:"D",
+ e:"<strong>D. comply</strong> /kəmˈplaɪ/ – nhấn âm tiết 2. A, B, C đều nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["enter","country","canal","cover"],a:"C",
+ e:"<strong>C. canal</strong> /kəˈnæl/ – nhấn âm tiết 2. A, B, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["patient","ashamed","trouble","alter"],a:"B",
+ e:"<strong>B. ashamed</strong> /əˈʃeɪmd/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["sentence","suggest","species","system"],a:"B",
+ e:"<strong>B. suggest</strong> /səˈdʒest/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["believe","defeat","attack","happen"],a:"D",
+ e:"<strong>D. happen</strong> /ˈhæpən/ – nhấn âm tiết 1. A, B, C nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["ancient","attract","alive","across"],a:"A",
+ e:"<strong>A. ancient</strong> /ˈeɪnʃənt/ – nhấn âm tiết 1. B, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["person","surgeon","purpose","possess"],a:"D",
+ e:"<strong>D. possess</strong> /pəˈzes/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["hotel","provide","retire","cancel"],a:"D",
+ e:"<strong>D. cancel</strong> /ˈkænsəl/ – nhấn âm tiết 1. A, B, C nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["rapid","private","reason","complain"],a:"D",
+ e:"<strong>D. complain</strong> /kəmˈpleɪn/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["paper","police","people","cinema"],a:"B",
+ e:"<strong>B. police</strong> /pəˈliːs/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["damage","invent","destroy","demand"],a:"A",
+ e:"<strong>A. damage</strong> /ˈdæmɪdʒ/ – nhấn âm tiết 1. B, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["deny","marry","apply","surprise"],a:"B",
+ e:"<strong>B. marry</strong> /ˈmæri/ – nhấn âm tiết 1. A, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["pretty","polite","answer","honest"],a:"B",
+ e:"<strong>B. polite</strong> /pəˈlaɪt/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["farmer","fairy","country","machine"],a:"D",
+ e:"<strong>D. machine</strong> /məˈʃiːn/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["borrow","allow","agree","prepare"],a:"A",
+ e:"<strong>A. borrow</strong> /ˈbɒrəʊ/ – nhấn âm tiết 1. B, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["compulsory","technology","academic","eliminate"],a:"C",
+ e:"<strong>C. academic</strong> /ˌækəˈdemɪk/ – nhấn âm tiết 3. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["exploration","attractive","conventional","impatient"],a:"A",
+ e:"<strong>A. exploration</strong> /ˌekspləˈreɪʃən/ – nhấn âm tiết 3. B, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["responsible","apprehension","preferential","understanding"],a:"A",
+ e:"<strong>A. responsible</strong> /rɪˈspɒnsɪbl/ – nhấn âm tiết 2. B, C, D nhấn âm tiết 3."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["responsibility","trigonometry","conversation","documentary"],a:"A",
+ e:"<strong>A. responsibility</strong> /rɪˌspɒnsɪˈbɪlɪti/ – nhấn âm tiết 5. B, C, D nhấn âm tiết 4."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["doubtful","solidify","politics","stimulate"],a:"B",
+ e:"<strong>B. solidify</strong> /səˈlɪdɪfaɪ/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["brotherhood","vertical","opponent","penalty"],a:"C",
+ e:"<strong>C. opponent</strong> /əˈpəʊnənt/ – nhấn âm tiết 2. A, B, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["economics","sociology","mathematics","philosophy"],a:"D",
+ e:"<strong>D. philosophy</strong> /fɪˈlɒsəfi/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 3."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["climate","attractive","graduate","company"],a:"B",
+ e:"<strong>B. attractive</strong> /əˈtræktɪv/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["satisfy","sacrifice","apology","richness"],a:"C",
+ e:"<strong>C. apology</strong> /əˈpɒlədʒi/ – nhấn âm tiết 2. A, B, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["activity","allergic","volunteer","employer"],a:"C",
+ e:"<strong>C. volunteer</strong> /ˌvɒlənˈtɪə/ – nhấn âm tiết 3. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["automatic","reasonable","mathematics","preservation"],a:"B",
+ e:"<strong>B. reasonable</strong> /ˈriːzənəbl/ – nhấn âm tiết 1. A, C, D nhấn âm tiết 3."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["dangerous","successful","physical","gravity"],a:"B",
+ e:"<strong>B. successful</strong> /səkˈsesfl/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["specific","coincide","inventive","regardless"],a:"B",
+ e:"<strong>B. coincide</strong> /ˌkəʊɪnˈsaɪd/ – nhấn âm tiết 3. A, C, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["habitable","famously","geneticist","communist"],a:"C",
+ e:"<strong>C. geneticist</strong> /dʒɪˈnetɪsɪst/ – nhấn âm tiết 2. A, B, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["abnormal","initial","innocent","impatient"],a:"C",
+ e:"<strong>C. innocent</strong> /ˈɪnəsənt/ – nhấn âm tiết 1. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["disease","humor","cancer","cattle"],a:"A",
+ e:"<strong>A. disease</strong> /dɪˈziːz/ – nhấn âm tiết 2. B, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["persuade","reduce","increase","offer"],a:"D",
+ e:"<strong>D. offer</strong> /ˈɒfə/ – nhấn âm tiết 1. A, B, C nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["appoint","gather","threaten","vanish"],a:"A",
+ e:"<strong>A. appoint</strong> /əˈpɔɪnt/ – nhấn âm tiết 2. B, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["explain","provide","finish","surprise"],a:"C",
+ e:"<strong>C. finish</strong> /ˈfɪnɪʃ/ – nhấn âm tiết 1. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["beauty","easy","lazy","reply"],a:"D",
+ e:"<strong>D. reply</strong> /rɪˈplaɪ/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["significant","convenient","fashionable","traditional"],a:"C",
+ e:"<strong>C. fashionable</strong> /ˈfæʃənəbl/ – nhấn âm tiết 1. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["contrary","graduate","document","attendance"],a:"D",
+ e:"<strong>D. attendance</strong> /əˈtendəns/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["emphasize","contribute","maintenance","heritage"],a:"B",
+ e:"<strong>B. contribute</strong> /kənˈtrɪbjuːt/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["committee","referee","employee","refugee"],a:"A",
+ e:"<strong>A. committee</strong> /kəˈmɪti/ – nhấn âm tiết 2. B, C, D nhấn âm tiết 3 (âm tiết cuối)."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["apprehension","preferential","conventional","Vietnamese"],a:"C",
+ e:"<strong>C. conventional</strong> /kənˈvenʃənl/ – nhấn âm tiết 2. A, B, D nhấn âm tiết 3."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["elephant","dinosaur","buffalo","mosquito"],a:"D",
+ e:"<strong>D. mosquito</strong> /məˈskiːtəʊ/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["image","predict","envy","cover"],a:"B",
+ e:"<strong>B. predict</strong> /prɪˈdɪkt/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["company","atmosphere","customer","employment"],a:"D",
+ e:"<strong>D. employment</strong> /ɪmˈplɔɪmənt/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["commit","index","pyramid","open"],a:"A",
+ e:"<strong>A. commit</strong> /kəˈmɪt/ – nhấn âm tiết 2. B, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["habitat","candidate","wilderness","attendance"],a:"D",
+ e:"<strong>D. attendance</strong> /əˈtendəns/ – nhấn âm tiết 2. A, B, C nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["satisfactory","alter","military","generously"],a:"A",
+ e:"<strong>A. satisfactory</strong> /ˌsætɪsˈfæktəri/ – nhấn âm tiết 3. B, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["enrichment","advantage","sovereignty","edition"],a:"C",
+ e:"<strong>C. sovereignty</strong> /ˈsɒvrɪnti/ – nhấn âm tiết 1. A, B, D nhấn âm tiết 2."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["economic","considerate","continental","territorial"],a:"B",
+ e:"<strong>B. considerate</strong> /kənˈsɪdərət/ – nhấn âm tiết 2. A, C, D nhấn âm tiết 3."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["interact","specify","illustrate","fertilize"],a:"A",
+ e:"<strong>A. interact</strong> /ˌɪntərˈækt/ – nhấn âm tiết 3. B, C, D nhấn âm tiết 1."},
+{t:'stress',i:"Chọn từ có trọng âm KHÁC với các từ còn lại:",o:["characterize","facility","irrational","variety"],a:"A",
+ e:"<strong>A. characterize</strong> /ˈkærəktəraɪz/ – nhấn âm tiết 1. B, C, D nhấn âm tiết 2."},
+
+// PHÁT ÂM 51-100
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["s<u>ch</u>ool","<u>ch</u>ild","<u>ch</u>eese","<u>ch</u>urch"],a:"A",
+ e:"<strong>A. school</strong>: 'sch' đọc /sk/. B, C, D: 'ch' đọc /tʃ/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["bir<u>th</u>","<u>th</u>ought","<u>th</u>ough","<u>th</u>under"],a:"C",
+ e:"<strong>C. though</strong>: 'th' đọc /ð/ (hữu thanh). A, B, D: 'th' đọc /θ/ (vô thanh)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["sp<u>e</u>nd","inv<u>e</u>nt","m<u>e</u>dia","acc<u>e</u>ss"],a:"C",
+ e:"<strong>C. media</strong>: 'e' đọc /iː/. A, B, D: 'e' đọc /e/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["acc<u>ou</u>nt","t<u>ou</u>ch","d<u>ow</u>n","s<u>ou</u>nd"],a:"B",
+ e:"<strong>B. touch</strong>: 'ou' đọc /ʌ/. A, C, D: 'ou/ow' đọc /aʊ/."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["proof<u>s</u>","book<u>s</u>","point<u>s</u>","day<u>s</u>"],a:"D",
+ e:"<strong>D. days</strong>: -s đọc /z/ (sau nguyên âm). A, B, C: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["help<u>s</u>","laugh<u>s</u>","cook<u>s</u>","find<u>s</u>"],a:"D",
+ e:"<strong>D. finds</strong>: -s đọc /z/ (sau /d/ hữu thanh). A, B, C: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["fail<u>ed</u>","reach<u>ed</u>","absorb<u>ed</u>","solv<u>ed</u>"],a:"B",
+ e:"<strong>B. reached</strong>: -ed đọc /t/ (sau /tʃ/ vô thanh). A, C, D: -ed đọc /d/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["invit<u>ed</u>","attend<u>ed</u>","celebrat<u>ed</u>","display<u>ed</u>"],a:"D",
+ e:"<strong>D. displayed</strong>: -ed đọc /d/ (sau /d/ → không tạo âm /ɪd/). A, B, C: -ed đọc /ɪd/ (sau âm /t/ hoặc /d/ tạo thêm âm tiết)."},
+{t:'sound',i:"Chọn từ có chữ 'h' được phát âm KHÁC với các từ còn lại:",o:["<u>h</u>our","<u>h</u>onest","<u>h</u>onor","<u>h</u>ost"],a:"D",
+ e:"<strong>D. host</strong>: 'h' đọc /h/ (phát âm). A, B, C: 'h' câm (silent h)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>th</u>row","<u>th</u>rough","ga<u>th</u>er","heal<u>th</u>y"],a:"C",
+ e:"<strong>C. gather</strong>: 'th' đọc /ð/ (hữu thanh). A, B, D: 'th' đọc /θ/ (vô thanh)."},
+{t:'sound',i:"Chọn từ có nguyên âm gạch chân được phát âm KHÁC với các từ còn lại:",o:["cl<u>i</u>mate","d<u>i</u>vide","pr<u>i</u>mary","rel<u>i</u>gion"],a:"D",
+ e:"<strong>D. religion</strong>: 'i' đọc /ɪ/ (ngắn). A, B, C: 'i' đọc /aɪ/ (dài)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["fl<u>oo</u>d","m<u>oo</u>n","f<u>oo</u>d","s<u>oo</u>n"],a:"A",
+ e:"<strong>A. flood</strong>: 'oo' đọc /ʌ/. B, C, D: 'oo' đọc /uː/."},
+{t:'sound',i:"Chọn từ có nguyên âm gạch chân được phát âm KHÁC với các từ còn lại:",o:["terr<u>i</u>fy","pr<u>i</u>mary","desp<u>i</u>te","cl<u>i</u>mate"],a:"A",
+ e:"<strong>A. terrify</strong>: 'i' đọc /ɪ/ (âm tiết không nhấn). B, C, D: 'i' đọc /aɪ/."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["neighbor<u>s</u>","friend<u>s</u>","relative<u>s</u>","photograph<u>s</u>"],a:"D",
+ e:"<strong>D. photographs</strong>: -s đọc /s/ (sau /f/ vô thanh). A, B, C: -s đọc /z/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["snack<u>s</u>","follow<u>s</u>","title<u>s</u>","writer<u>s</u>"],a:"A",
+ e:"<strong>A. snacks</strong>: -s đọc /s/ (sau /k/ vô thanh). B, C, D: -s đọc /z/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["street<u>s</u>","phone<u>s</u>","book<u>s</u>","make<u>s</u>"],a:"B",
+ e:"<strong>B. phones</strong>: -s đọc /z/ (sau /n/ hữu thanh). A, C, D: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["remov<u>ed</u>","wash<u>ed</u>","hop<u>ed</u>","miss<u>ed</u>"],a:"A",
+ e:"<strong>A. removed</strong>: -ed đọc /d/ (sau /v/ hữu thanh). B, C, D: -ed đọc /t/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["look<u>ed</u>","laugh<u>ed</u>","mov<u>ed</u>","stepp<u>ed</u>"],a:"C",
+ e:"<strong>C. moved</strong>: -ed đọc /d/ (sau /v/ hữu thanh). A, B, D: -ed đọc /t/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["want<u>ed</u>","park<u>ed</u>","stopp<u>ed</u>","watch<u>ed</u>"],a:"A",
+ e:"<strong>A. wanted</strong>: -ed đọc /ɪd/ (sau /t/ → tạo thêm âm tiết). B, C, D: -ed đọc /t/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>ch</u>emistry","head<u>ach</u>e","ma<u>ch</u>ine","<u>Ch</u>ristmas"],a:"C",
+ e:"<strong>C. machine</strong>: 'ch' đọc /ʃ/. A, B, D: 'ch' đọc /k/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>g</u>o","lar<u>g</u>e","<u>g</u>ame","<u>g</u>ive"],a:"B",
+ e:"<strong>B. large</strong>: 'g' đọc /dʒ/. A, C, D: 'g' đọc /ɡ/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["ra<u>th</u>er","<u>th</u>em","nei<u>th</u>er","<u>th</u>ink"],a:"D",
+ e:"<strong>D. think</strong>: 'th' đọc /θ/ (vô thanh). A, B, C: 'th' đọc /ð/ (hữu thanh)."},
+{t:'sound',i:"Chọn từ có nguyên âm gạch chân được phát âm KHÁC với các từ còn lại:",o:["inf<u>or</u>mation","inf<u>or</u>mative","f<u>or</u>ward","f<u>or</u>mal"],a:"A",
+ e:"<strong>A. information</strong>: 'or' trong âm tiết nhấn đọc /ɔː/. B, C, D: 'or' không nhấn đọc /ə/ (schwa)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>bu</u>tcher","<u>bu</u>tter","s<u>u</u>mmer","pl<u>u</u>mber"],a:"A",
+ e:"<strong>A. butcher</strong>: 'u' đọc /ʊ/. B, C, D: 'u' đọc /ʌ/."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["citie<u>s</u>","satellite<u>s</u>","serie<u>s</u>","worker<u>s</u>"],a:"B",
+ e:"<strong>B. satellites</strong>: -s đọc /s/ (sau /t/ vô thanh). A, C, D: -s đọc /z/."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["laugh<u>ed</u>","pass<u>ed</u>","suggest<u>ed</u>","plac<u>ed</u>"],a:"C",
+ e:"<strong>C. suggested</strong>: -ed đọc /ɪd/ (sau /t/ → tạo âm tiết mới). A, B, D: -ed đọc /t/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["develop<u>s</u>","take<u>s</u>","laugh<u>s</u>","volume<u>s</u>"],a:"D",
+ e:"<strong>D. volumes</strong>: -s đọc /z/ (sau /m/ hữu thanh). A, B, C: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["believ<u>ed</u>","prepar<u>ed</u>","involv<u>ed</u>","lik<u>ed</u>"],a:"D",
+ e:"<strong>D. liked</strong>: -ed đọc /t/ (sau /k/ vô thanh). A, B, C: -ed đọc /d/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["lift<u>ed</u>","last<u>ed</u>","happen<u>ed</u>","decid<u>ed</u>"],a:"C",
+ e:"<strong>C. happened</strong>: -ed đọc /d/ (sau /n/ hữu thanh). A, B, D: -ed đọc /ɪd/ (sau /t/ hoặc /d/)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["phone<u>s</u>","street<u>s</u>","book<u>s</u>","make<u>s</u>"],a:"A",
+ e:"<strong>A. phones</strong>: -s đọc /z/ (sau /n/ hữu thanh). B, C, D: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>su</u>gar","<u>si</u>ght","<u>so</u>urce","<u>sa</u>le"],a:"A",
+ e:"<strong>A. sugar</strong>: 's' đọc /ʃ/. B, C, D: 's' đọc /s/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["wea<u>th</u>er","ear<u>th</u>quake","any<u>th</u>ing","bir<u>th</u>day"],a:"A",
+ e:"<strong>A. weather</strong>: 'th' đọc /ð/ (hữu thanh). B, C, D: 'th' đọc /θ/ (vô thanh)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["c<u>o</u>mfort","h<u>o</u>bby","kn<u>o</u>wledge","p<u>o</u>pular"],a:"A",
+ e:"<strong>A. comfort</strong>: 'o' đọc /ʌ/. B, C, D: 'o' đọc /ɒ/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["v<u>i</u>llage","p<u>i</u>cnic","r<u>i</u>ver","shr<u>i</u>ne"],a:"D",
+ e:"<strong>D. shrine</strong>: 'i' đọc /aɪ/. A, B, C: 'i' đọc /ɪ/."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["proof<u>s</u>","region<u>s</u>","lift<u>s</u>","rock<u>s</u>"],a:"B",
+ e:"<strong>B. regions</strong>: -s đọc /z/ (sau /n/ hữu thanh). A, C, D: -s đọc /s/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["involve<u>s</u>","believe<u>s</u>","suggest<u>s</u>","steal<u>s</u>"],a:"C",
+ e:"<strong>C. suggests</strong>: -s đọc /s/ (sau /t/ vô thanh). A, B, D: -s đọc /z/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["collect<u>ed</u>","chang<u>ed</u>","form<u>ed</u>","view<u>ed</u>"],a:"A",
+ e:"<strong>A. collected</strong>: -ed đọc /ɪd/ (sau /t/). B, C, D: -ed đọc /d/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["walk<u>ed</u>","entertain<u>ed</u>","reach<u>ed</u>","look<u>ed</u>"],a:"B",
+ e:"<strong>B. entertained</strong>: -ed đọc /d/ (sau /n/ hữu thanh). A, C, D: -ed đọc /t/ (sau phụ âm vô thanh)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["n<u>oo</u>n","bl<u>oo</u>d","t<u>oo</u>l","sp<u>oo</u>n"],a:"B",
+ e:"<strong>B. blood</strong>: 'oo' đọc /ʌ/. A, C, D: 'oo' đọc /uː/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["h<u>ear</u>","cl<u>ear</u>","b<u>ear</u>","<u>ear</u>"],a:"C",
+ e:"<strong>C. bear</strong>: 'ear' đọc /eə/. A, B, D: 'ear' đọc /ɪə/."},
+{t:'sound',i:"Chọn từ có nguyên âm gạch chân được phát âm KHÁC với các từ còn lại:",o:["r<u>e</u>duce","f<u>e</u>nce","pr<u>e</u>vent","r<u>e</u>ceive"],a:"B",
+ e:"<strong>B. fence</strong>: 'e' đọc /e/ (âm tiết nhấn, rõ ràng). A, C, D: 'e' đọc /ɪ/ (prefix không nhấn, bị giản lược)."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["b<u>u</u>t","b<u>u</u>ry","n<u>u</u>t","y<u>ou</u>ng"],a:"B",
+ e:"<strong>B. bury</strong>: 'u' đọc /e/ (BrE /ˈberi/). A, C, D: 'u/ou' đọc /ʌ/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["polluti<u>on</u>","questi<u>on</u>","acti<u>on</u>","traditi<u>on</u>"],a:"B",
+ e:"<strong>B. question</strong>: '-tion' đọc /tʃən/. A, C, D: '-tion' đọc /ʃən/."},
+{t:'sound',i:"Chọn từ có phần gạch chân được phát âm KHÁC với các từ còn lại:",o:["<u>en</u>vironment","<u>en</u>vironmental","<u>en</u>tertainment","<u>doc</u>ument"],a:"B",
+ e:"<strong>B. environmental</strong>: nhấn âm tiết 4 (en-vi-ron-<em>MEN</em>-tal /ɪnˌvaɪrənˈmentl/). A, C, D nhấn âm tiết 3."},
+{t:'sound',i:"Chọn từ có nguyên âm gạch chân được phát âm KHÁC với các từ còn lại:",o:["p<u>o</u>ttery","l<u>o</u>cal","contr<u>o</u>l","f<u>ol</u>d"],a:"A",
+ e:"<strong>A. pottery</strong>: 'o' đọc /ɒ/. B, C, D: 'o' đọc /əʊ/."},
+{t:'sound',i:"Chọn từ có đuôi -s/-es được phát âm KHÁC với các từ còn lại:",o:["manage<u>s</u>","laugh<u>s</u>","photograph<u>s</u>","make<u>s</u>"],a:"A",
+ e:"<strong>A. manages</strong>: -es đọc /ɪz/ (sau âm /dʒ/ → tạo âm tiết mới). B, C, D: -s đọc /s/."},
+{t:'sound',i:"Chọn từ có đuôi -s được phát âm KHÁC với các từ còn lại:",o:["nation<u>s</u>","speaker<u>s</u>","celebrate<u>s</u>","mind<u>s</u>"],a:"C",
+ e:"<strong>C. celebrates</strong>: -s đọc /s/ (sau /t/ vô thanh). A, B, D: -s đọc /z/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["kill<u>ed</u>","hurri<u>ed</u>","regrett<u>ed</u>","plann<u>ed</u>"],a:"C",
+ e:"<strong>C. regretted</strong>: -ed đọc /ɪd/ (sau /t/). A, B, D: -ed đọc /d/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["confus<u>ed</u>","explor<u>ed</u>","notic<u>ed</u>","vaporis<u>ed</u>"],a:"C",
+ e:"<strong>C. noticed</strong>: -ed đọc /t/ (sau /s/ vô thanh). A, B, D: -ed đọc /d/ (sau phụ âm hữu thanh)."},
+{t:'sound',i:"Chọn từ có đuôi -ed được phát âm KHÁC với các từ còn lại:",o:["erupt<u>ed</u>","need<u>ed</u>","divid<u>ed</u>","stopp<u>ed</u>"],a:"D",
+ e:"<strong>D. stopped</strong>: -ed đọc /t/ (sau /p/ vô thanh). A, B, C: -ed đọc /ɪd/ (sau /t/ hoặc /d/)."},
+];
+
+// ═══ STATE ═══
+let cur=0, ans=new Array(Q.length).fill(null), sfx=true;
+
+// ═══ AUDIO ═══
+let actx=null;
+function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function playOK(){
+  if(!sfx)return;
+  const c=ac(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);
+  o.frequency.setValueAtTime(523.25,c.currentTime);
+  o.frequency.setValueAtTime(659.25,c.currentTime+0.1);
+  o.frequency.setValueAtTime(783.99,c.currentTime+0.2);
+  g.gain.setValueAtTime(0.14,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.55);
+  o.start();o.stop(c.currentTime+0.55);
+}
+function playNG(){
+  if(!sfx)return;
+  const c=ac(),o=c.createOscillator(),g=c.createGain();
+  o.type='sawtooth';o.connect(g);g.connect(c.destination);
+  o.frequency.setValueAtTime(200,c.currentTime);
+  o.frequency.setValueAtTime(155,c.currentTime+0.18);
+  g.gain.setValueAtTime(0.09,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.4);
+  o.start();o.stop(c.currentTime+0.4);
+}
+
+// ═══ RENDER ═══
+const LBL=['A','B','C','D'];
+function render(){
+  const q=Q[cur], chosen=ans[cur], total=Q.length;
+
+  // progress
+  const done=ans.filter(v=>v!==null).length;
+  document.getElementById('progFill').style.width=(done/total*100)+'%';
+  document.getElementById('qCtr').textContent=`Câu ${cur+1} / ${total}`;
+  document.getElementById('secBadge').textContent=q.t==='stress'?'TRỌNG ÂM':'PHÁT ÂM';
+  const ok=ans.filter((v,i)=>v!==null&&v===Q[i].a).length;
+  const ng=ans.filter((v,i)=>v!==null&&v!==Q[i].a).length;
+  document.getElementById('scoreTrk').innerHTML=`✓ ${ok} &nbsp; ✗ ${ng}`;
+
+  // card animation retrigger
+  const card=document.getElementById('card');
+  card.classList.remove('pop');
+  void card.offsetWidth;
+  card.classList.add('pop');
+
+  document.getElementById('qLabel').textContent=`Question ${cur+1}`;
+  const pill=document.getElementById('qPill');
+  pill.textContent=q.t==='stress'?'● Trọng Âm':'● Phát Âm';
+  pill.className='q-pill '+q.t;
+  document.getElementById('qInstr').textContent=q.i;
+
+  // options
+  const el=document.getElementById('optsEl');
+  el.innerHTML='';
+  q.o.forEach((text,i)=>{
+    const lbl=LBL[i];
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="ltr">${lbl}</span><span class="ot">${text}</span>`;
+    if(chosen){
+      btn.classList.add('disabled');
+      if(lbl===q.a) btn.classList.add(chosen===q.a?'correct':'show-ans');
+      if(lbl===chosen&&chosen!==q.a) btn.classList.add('wrong');
+    } else {
+      btn.onclick=()=>pick(lbl);
+    }
+    el.appendChild(btn);
+  });
+
+  // explanation
+  const exp=document.getElementById('expEl');
+  if(chosen){
+    const right=chosen===q.a;
+    exp.innerHTML=`<span class="ico">${right?'✅':'❌'}</span>${right?'<strong>Chính xác!</strong> ':'<strong>Sai.</strong> '}${q.e}`;
+    exp.classList.add('show');
+  } else {
+    exp.classList.remove('show');
+    exp.innerHTML='';
+  }
+
+  // nav
+  const prev=document.getElementById('btnPrev');
+  const next=document.getElementById('btnNext');
+  prev.disabled=cur===0;
+  if(cur===total-1){
+    next.textContent='📊 Xem kết quả';
+    next.className='btn btn-finish';
+    next.onclick=showScore;
+  } else {
+    next.textContent='Tiếp theo →';
+    next.className='btn btn-next';
+    next.onclick=()=>go(1);
+  }
+
+  renderDots();
+}
+
+function renderDots(){
+  const nav=document.getElementById('dotsNav');
+  nav.innerHTML='';
+  Q.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot';
+    if(i===cur) d.classList.add('cur');
+    else if(ans[i]!==null) d.classList.add(ans[i]===Q[i].a?'ok':'fail');
+    d.title=`Câu ${i+1}`;
+    d.onclick=()=>{cur=i;render();};
+    nav.appendChild(d);
+  });
+}
+
+function pick(lbl){
+  ans[cur]=lbl;
+  lbl===Q[cur].a?playOK():playNG();
+  render();
+}
+function go(dir){
+  cur=Math.max(0,Math.min(Q.length-1,cur+dir));
+  render();
+}
+
+function showScore(){
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('scoreScreen').classList.add('show');
+  const ok  =ans.filter((v,i)=>v!==null&&v===Q[i].a).length;
+  const ng  =ans.filter((v,i)=>v!==null&&v!==Q[i].a).length;
+  const skip=ans.filter(v=>v===null).length;
+  document.getElementById('sFinal').textContent=ok;
+  document.getElementById('sOk').textContent=ok;
+  document.getElementById('sNg').textContent=ng;
+  document.getElementById('sSk').textContent=skip;
+  const pct=ok/Q.length*100;
+  let title,msg;
+  if     (pct>=90){title='🏆 Xuất sắc!';       msg='Bạn nắm vững trọng âm và phát âm rất tốt!';}
+  else if(pct>=75){title='🌟 Giỏi lắm!';        msg='Kết quả ấn tượng. Xem lại phần còn sai nhé!';}
+  else if(pct>=60){title='👍 Khá tốt';          msg='Gần đạt rồi! Luyện thêm một chút nữa là ổn.';}
+  else if(pct>=40){title='📚 Cần cố gắng thêm';msg='Hãy xem lại quy tắc và làm lại bài nhé!';}
+  else            {title='💪 Cần ôn kỹ hơn';   msg='Đừng nản – ôn quy tắc từng phần rồi thử lại!';}
+  document.getElementById('sTitle').textContent=title;
+  document.getElementById('sMsg').textContent=msg;
+  if(sfx&&pct>=60) playOK();
+}
+
+function restart(){
+  cur=0; ans=new Array(Q.length).fill(null);
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('scoreScreen').classList.remove('show');
+  render();
+}
+
+document.getElementById('sndBtn').onclick=function(){
+  sfx=!sfx; this.textContent=sfx?'🔊':'🔇';
+};
+
+render();
+</script>
+</body>
+</html>
